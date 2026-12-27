@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ISV at Saturn: a spaceship you can walk outside of</title>
+  <meta name="description" content="A 1,200 metre spaceship in orbit around Saturn. Turn it, take it apart, go on a spacewalk or fly the shuttle, in your browser.">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="ISV at Saturn">
+  <meta property="og:title" content="ISV at Saturn: a spaceship you can walk outside of">
+  <meta property="og:description" content="A 1,200 metre spaceship in orbit around Saturn. Turn it, take it apart, go on a spacewalk or fly the shuttle, right in your browser.">
+  <meta property="og:url" content="https://saturn.at-christmas.workers.dev/"><meta property="og:image" content="https://saturn.at-christmas.workers.dev/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A long white spaceship with two spinning rings beside an asteroid belt, with Saturn behind it"><meta name="twitter:card" content="summary_large_image">
+  <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ISV at Saturn">
+  <meta name="theme-color" content="#04060a"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306090e'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23dcb98a'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='4' fill='none' stroke='%23e9eef1' stroke-width='2' transform='rotate(-18 16 16)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/style.css">
+  <script>
+    // Counts visits with Cloudflare Web Analytics: no cookies, nothing that says who anyone is. Only on the public address, and only once the page itself is in.
+    { const t = { 'saturn.at-christmas.workers.dev': '4c18dac52c06493e8f594240d1cc45b1' }[location.hostname]; if (t) addEventListener('load', () => { const s = document.createElement('script'); s.defer = true; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.dataset.cfBeacon = JSON.stringify({ token: t }); document.head.append(s); }); }
+  </script>
+</head>
+<body class="loading">
+  <canvas id="c" tabindex="0" aria-label="The ship in orbit around Saturn. Drag to turn, scroll to move closer, click a part to read about it."></canvas>
+  <div id="visor" hidden></div>
+  <section id="title">
+    <h1>ISV at Saturn</h1>
+    <p>A ship 1,200 metres long. Explore it, or save it with your friends before the reactor blows.</p>
+    <div class="row"><button id="enter" class="go" disabled><span id="enter-t">Loading the ship</span><i id="bar"></i></button><button id="enter-film" hidden>Watch the film</button><button id="enter-crew" hidden>Save the ship</button><button id="enter-walk" hidden>Start with a spacewalk</button></div>
+  </section>
+  <div id="glare"></div>
+  <main id="ui" hidden>
+    <div id="state" aria-live="polite"><b id="state-t">Look around</b><span id="state-s"></span></div>
+    <nav id="corner" aria-label="Page"><button id="b-sound" aria-pressed="true">Sound on</button><button class="b-full" hidden>Full screen</button><button id="b-photo">Photo</button><button id="b-help">Keys</button></nav>
+    <div id="dock">
+      <div id="side"><button id="b-parts" aria-expanded="false" aria-controls="parts">Parts</button><button id="b-panel" aria-expanded="false" aria-controls="panel">Controls</button><button id="b-film">Film</button><button id="b-jobs" aria-expanded="false" aria-controls="jobs">Jobs</button><button id="b-crew">Mission</button></div>
+      <div id="modes" role="group" aria-label="What to do"><button data-mode="look" aria-pressed="true">Look around</button><button data-mode="walk" aria-pressed="false">Spacewalk</button><button data-mode="fly" aria-pressed="false">Fly the shuttle</button></div>
+    </div>
+    <section id="parts" class="sheet" hidden aria-label="Parts of the ship"><h2>Parts</h2><div id="parts-l"></div></section>
+    <section id="jobs" class="sheet" hidden aria-label="Jobs outside"><h2>Jobs outside</h2><div id="jobs-l"></div></section>
+    <section id="panel" class="sheet" hidden aria-label="Ship controls"><h2>Ship controls</h2>
+      <label>Engines<output id="o-throttle"></output><input type="range" id="i-throttle" min="0" max="1" step=".01"></label>
+      <label>Gravity rings<output id="o-spin"></output><input type="range" id="i-spin" min="0" max="1.5" step=".01"></label>
+      <label>Radiator wings<output id="o-fold"></output><input type="range" id="i-fold" min="0" max="1" step=".01"></label>
+      <label id="l-lean" hidden>Tilt of the disc<output id="o-lean"></output><input type="range" id="i-lean" min="0" max="80" step="1"></label>
+      <label><span id="t-sun">Direction of the Sun</span><output id="o-sun"></output><input type="range" id="i-sun" min="0" max="360" step="1"></label>
+      <label id="l-apart">Take the ship apart<output id="o-apart"></output><input type="range" id="i-apart" min="0" max="1" step=".01"></label>
+      <label class="music">Music<output id="o-music"></output><input type="range" id="i-music" min="0" max="1" step=".01"></label>
+      <div class="seg" role="group" aria-label="Place"><button data-place="orbit" aria-pressed="true">High orbit</button><button data-place="rings" aria-pressed="false">Ring ice</button><button data-place="hole" aria-pressed="false">Black hole</button></div>
+      <div class="row"><button id="b-lights" aria-pressed="true">Cabin lights on</button><button id="b-reset">Reset the ship</button></div>
+      <button class="b-full plain" hidden>Full screen</button>
+      <button id="b-gfx" class="plain"></button>
+    </section>
+    <article id="card" class="sheet" hidden aria-live="polite"><button id="card-x" aria-label="Close">Close</button><h2 id="card-t"></h2><p id="card-p"></p><dl id="card-f"></dl><div id="card-a" class="row"></div></article>
+    <section id="shoot" class="sheet" hidden aria-label="Photo tools"><h2>Photo</h2>
+      <label>Zoom<output id="s-zoom-o"></output><input type="range" id="s-zoom" min="14" max="200" step="1"></label>
+      <label id="s-blur-l">Focus blur<output id="s-blur-o"></output><input type="range" id="s-blur" min="0" max="1" step=".01"></label>
+      <label>Tilt<output id="s-tilt-o"></output><input type="range" id="s-tilt" min="-45" max="45" step="1"></label>
+      <label>Brightness<output id="s-light-o"></output><input type="range" id="s-light" min="-1.5" max="1.5" step=".05"></label>
+      <button id="s-man"></button><div id="s-poses" role="group" aria-label="Pose of the astronaut"></div>
+      <div class="row"><button id="s-take" class="go">Take the photo</button><button id="s-close">Close</button></div></section>
+    <div id="ring" hidden></div>
+    <div id="film"><i></i><i></i><p id="film-t">ISV at Saturn</p><button id="film-x">Stop the film</button></div>
+    <div id="marks"></div>
+    <div id="mission" hidden><b id="m-time" role="timer"></b><ul id="m-todo"></ul><i id="m-bar" hidden><u></u></i></div>
+    <section id="crew" class="sheet" role="dialog" aria-label="Crew mission" hidden></section>
+    <div id="mark" hidden><i></i><span></span></div>
+    <div id="task" role="status" hidden><b></b><span></span><i><u></u></i></div>
+    <div id="aim" hidden><i></i><span id="aim-t"></span></div>
+    <div id="hint" role="status" hidden></div>
+    <div id="slow" class="sheet" role="alertdialog" aria-labelledby="slow-t" hidden><p id="slow-t">This looks slow on your computer. Lighter graphics will make it smoother.</p><div class="row"><button id="slow-yes" class="go">Use lighter graphics</button><button id="slow-no">Keep full graphics</button></div></div>
+    <div id="touch" hidden><div id="stick"><i></i></div><div id="pads"><button data-k="up">Up</button><button data-k="down">Down</button><button data-k="work" id="p-work" hidden>Work</button><button data-k="hold">Hold</button><button data-k="fast">Boost</button></div></div>
+  </main>
+  <dialog id="help"><form method="dialog"><h2>Keys</h2>
+    <h3>Look around</h3><dl><dt>Drag</dt><dd>Turn the view</dd><dt>Scroll</dt><dd>Closer, further</dd><dt>Click</dt><dd>Read about a part and work it</dd></dl>
+    <h3>Spacewalk</h3><dl><dt>W A S D</dt><dd>Fly with the jetpack</dd><dt>Space, C</dt><dd>Up, down</dd><dt>Mouse</dt><dd>Turn (click first)</dd><dt>Q, R</dt><dd>Roll</dd><dt>Shift</dt><dd>Boost</dd><dt>X</dt><dd>Stop</dd><dt>E</dt><dd>Hold on to the ship, let go</dd><dt>F</dt><dd>Work the part you look at</dd><dt>V</dt><dd>Inside or outside the helmet</dd><dt>B</dt><dd>Back to the airlock</dd><dt>J</dt><dd>Jobs</dd><dt>G</dt><dd>Wave to your crew</dd></dl>
+    <h3>Shuttle</h3><dl><dt>W, S</dt><dd>Faster, slower</dd><dt>A, D, mouse</dt><dd>Steer</dd><dt>Q, R</dt><dd>Roll</dd><dt>Shift</dt><dd>Boost</dd></dl>
+    <h3>Always</h3><dl><dt>1 2 3</dt><dd>Look, spacewalk, shuttle</dd><dt>H</dt><dd>Hide the buttons</dd><dt>P</dt><dd>Photo tools, then P again to take it</dd><dt>Esc</dt><dd>Close, stop the film, leave full screen</dd><dt>M</dt><dd>All sound on, off</dd><dt class="music">N</dt><dd class="music">Music on, off</dd></dl>
+    <button class="go">Close</button></form></dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

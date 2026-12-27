@@ -1,0 +1,16 @@
+// One sun, two shadow pictures: a sharp one for whatever is near the viewer, and one fitted around the whole ship.
+import * as THREE from 'three'; import { SunLight } from 'three/examples/jsm/lights/SunLight.js';
+const v = () => new THREE.Vector3(), dir = v(), up = v(), c = v(), p = v(), fwd = v(), O = new THREE.Vector3();
+export function makeSun(size) {
+  const L = new SunLight(0xfff4e6, 5.6), s = L.shadow; L.castShadow = true; s.mapSize.set(size, size); s.bias = -.000012; s.normalBias = .014; s.radius = 1.25; s.near = 14; s.box = new THREE.Box3(new THREE.Vector3(-8, -14, -38), new THREE.Vector3(128, 14, 38));
+  /* The two pictures share one sheet. `turn` says which half to redraw: 0 near, 1 far, 2 both. The other half stays as it is. */
+  s.turn = 2; const none = { intersectsObject: () => false, intersectsSprite: () => false }, real = s.getFrustum.bind(s); s.getFrustum = function (i) { return this.turn === 2 || this.turn === i ? real(i) : none; };
+  s.updateMatrices = function (light, view) {
+    if (!view) return; { const m = this.map, z = this.mapSize.x; if (m) { m.scissorTest = this.turn !== 2; m.scissor.set(this.turn === 1 ? z : 0, 0, this.turn === 2 ? 2 * z : z, z); } } const M = this._m ??= new THREE.Matrix4(), I = this._i ??= new THREE.Matrix4(), ins = 3 / this.mapSize.x; for (let i = 0; i < 2; i++) this._viewports[i].set(i + ins, ins, 1 - 2 * ins, 1 - 2 * ins); const res = this.mapSize.x * (1 - 2 * ins);
+    dir.setFromMatrixPosition(light.matrixWorld).normalize(); up.set(0, 1, 0); if (Math.abs(dir.y) > .97) up.set(0, 0, 1); M.lookAt(dir, O, up); I.copy(M).transpose();   // light space: +z towards the sun
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9; for (let k = 0; k < 8; k++) { p.set(k & 1 ? this.box.max.x : this.box.min.x, k & 2 ? this.box.max.y : this.box.min.y, k & 4 ? this.box.max.z : this.box.min.z).applyMatrix4(I); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); z0 = Math.min(z0, p.z); z1 = Math.max(z1, p.z); }
+    const D = this.near, h = Math.tan(THREE.MathUtils.degToRad(view.fov / 2)), diag = h * Math.hypot(1, view.aspect), R = Math.max(D / 2, Math.hypot(D / 2, D * diag)) * 1.04; fwd.set(0, 0, -1).applyQuaternion(view.quaternion); c.copy(view.position).addScaledVector(fwd, D / 2).applyMatrix4(I); const tx = 2 * R / res; c.x = Math.round(c.x / tx) * tx; c.y = Math.round(c.y / tx) * tx;
+    const put = (i, cx, cy, hw, hh, zt, zb) => { const q = this._cameras[i]; q.position.set(cx, cy, zt + 1).applyMatrix4(M); q.quaternion.setFromRotationMatrix(M); q.left = -hw; q.right = hw; q.top = hh; q.bottom = -hh; q.near = .5; q.far = zt - zb + 2; q.coordinateSystem = this.camera.coordinateSystem; q._reversedDepth = this.camera.reversedDepth; q.updateProjectionMatrix(); q.updateMatrixWorld(); this._updateMatrix(q, this._matrices[i], this._frustums[i], this._viewports[i]); };
+    const T = Math.max(z1, c.z + R); if (this.turn !== 1) put(0, c.x, c.y, R, R, T, Math.min(z0, c.z - R) - 700); if (this.turn !== 0) put(1, (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, z1, z0 - 700); /* deep enough to reach the asteroids behind the ship */ if (this.turn !== 1) { this._cascadeData[0].set(-1e10, D, D * .86, 0); this._cascadeData[1].set(D * .86, 1e9, .9e9, 0); }
+  }; return L;
+}

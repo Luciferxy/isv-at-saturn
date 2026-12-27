@@ -1,0 +1,3 @@
+import { bindings, defineConfig, exports } from 'cf/config'; import * as entrypoint from './src/worker.js' with { type: 'cf-worker' };
+// The crew server of the Saturn game: rooms with up to 8 astronauts. The website itself is another Worker (../cloudflare.config.ts), so it stays up whatever happens here.
+export default defineConfig({ worker: { name: 'saturn-crew', compatibilityDate: '2026-12-01', entrypoint, env: { CREW: bindings.durableObject({ worker: 'saturn-crew', exportName: 'Crew' }), LOBBY: bindings.durableObject({ worker: 'saturn-crew', exportName: 'Lobby' }) }, exports: { Crew: exports.durableObject({ storage: 'sqlite' }), Lobby: exports.durableObject({ storage: 'sqlite' }) } } });

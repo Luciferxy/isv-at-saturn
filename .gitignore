@@ -1,0 +1,19 @@
+node_modules/
+.DS_Store
+*.blend1
+*.log
+.cloudflare/
+
+# made by the build
+Web/dist/
+Web/cloudflare/site/
+
+# made by the scripts, or too big for git: see the release page
+Web/raw/
+Saturn_ISV.blend
+textures/
+renders/
+
+# holds a commercial recording: not part of this repository
+Web/public/music/*.mp3
+Reel/*.mp4
