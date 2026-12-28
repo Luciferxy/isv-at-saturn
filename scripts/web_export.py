@@ -82,7 +82,7 @@ def part(m, tag, name, pivot=(0, 0, 0), place=None, **k):
     nodes.append(dict(o=o, name=name, pivot=[float(x) for x in pivot], **k)); 
     if place is not None: o.location = place
     return o
-m = sp.nose(); part(m, None, 'shield'); part(m, 'booms', 'booms')
+m = sp.nose(); part(m, False, 'shield'); part(m, 'booms', 'booms')
 m = sp.command()
 for a in (.25, .75, 1.25, 1.75): flood(m, pol(20.9, a * PI, 4.05), pol(-1.0, a * PI, .62), tag='command'); flood(m, pol(28.3, a * PI, 3.75), pol(-1.1, a * PI, .30), tag='command', power=150)
 for k in range(6): flood(m, pol(40.35, k * PI / 3, 2.72), pol(1. if k % 2 else -1., k * PI / 3, .5), tag='tunnel', power=110)
@@ -100,7 +100,7 @@ m = sp.spine()
 for x in (54.9, 63.7, 71.8, 80.1):
     for k in range(4): a = (k + .5) * PI / 2; flood(m, pol(x, a, 2.72), pol(.75 if x < 80 else -.9, a + (.5 if k % 2 else -.5), 1.), power=260., cone=96)
 for s in (-1, 1): flood(m, (81.6, s * 1.9, 1.9), (.75, s * .15, 1), power=420., cone=80); flood(m, (97.3, s * 1.9, 1.95), (-.6, s * 1., .35), power=420., cone=80); flood(m, (97.6, s * 1.9, -1.9), (-.75, s * .1, -1), power=420., cone=80)
-part(m, None, 'truss')
+part(m, False, 'truss')  # only what has no tag: with None the parts that come off were in it too, and stayed behind
 for t in dict.fromkeys(m.T):
     if t is None: continue
     i = next(q for q, x in enumerate(m.T) if x == t)

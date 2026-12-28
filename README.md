@@ -45,11 +45,22 @@ Through the airlock, helmet off, and float. Nineteen kinds of room, all in their
 | ![Saturn in the windows of the lounge](docs/lounge.jpg) | ![An astronaut and the lander on Enceladus, with geysers and Saturn](docs/enceladus.jpg) |
 | **The lounge**, with Saturn going by | **Enceladus**, one lander flight away |
 
+## Fly to Enceladus and land
+
+The clamps open, the lander drifts free, turns, burns, and brakes over the geysers. For the last 300 metres it is yours: touch a key and you fly, touch nothing and the autopilot lands. It obeys real mechanics: thrust only along its axis, spin that has to be stopped again, legs that give way, gravity a ninetieth of Earth's. In airless space the engine blows the frost away flat and straight.
+
+| | |
+|---|---|
+| ![The lander turning beside the ship's rings](docs/leaving.jpg) | ![The lander in front of half-lit Enceladus, Saturn above](docs/approach.jpg) |
+| **Leaving the ship** | **Enceladus ahead** |
+| ![The lander braking over the long cracks, geysers behind](docs/braking.jpg) | ![The lander just above the ice, frost flying off in rays](docs/landing.jpg) |
+| **Braking** over the cracks the geysers come from | **Touchdown** between the beacons |
+
 ## What else you can do
 
 - **Go inside, from end to end:** float from the glass docking pods and the bridge, past window tunnels and cargo holds, to the engine hall 750 metres away. Take a lift into either spinning ring and walk through crew quarters, lounge, garden, mess, laboratory, gym and medical bay. Sit in the pilot's seat, or lie down in a berth
 - **Fly from the pilot's seat:** press V in the shuttle
-- **Land on Enceladus:** take a lander down to the ice, hop for half a minute at a time, and let a geyser throw you 180 metres up
+- **Walk on Enceladus:** once you are down, hop for half a minute at a time, and let a geyser throw you 180 metres up
 - **Look around:** turn the ship, click any of 23 parts to read about them and work them
 - **Fly the shuttle** between asteroids, or land on one in your suit
 - **Three places:** high orbit over Saturn, the ice of its rings, and the black hole
@@ -66,6 +77,7 @@ Through the airlock, helmet off, and float. Nineteen kinds of room, all in their
 | **Work** | E holds on or takes something, hold F to repair |
 | **Crew** | G waves |
 | **Inside** | W A S D float or walk, Space jumps, E uses lifts, seats, controls and the airlock |
+| **Landing** | Space burns, W A S D steers, C lowers, mouse looks round, R autopilot, Enter skips the flight |
 | **Enceladus** | W A S D hop, Space jumps and lifts, C comes down |
 | **Shuttle** | W and S set the speed, mouse steers, Shift boosts, V goes into the cockpit |
 | **Always** | 1 to 5 switch between looking, spacewalk, shuttle, inside and Enceladus, P photo, M sound, Esc close |

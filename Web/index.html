@@ -55,6 +55,8 @@
       <label>Brightness<output id="s-light-o"></output><input type="range" id="s-light" min="-1.5" max="1.5" step=".05"></label>
       <button id="s-man"></button><div id="s-poses" role="group" aria-label="Pose of the astronaut"></div>
       <div class="row"><button id="s-take" class="go">Take the photo</button><button id="s-close">Close</button></div></section>
+    <div id="cine"><i></i><i></i><p id="cine-h">Enceladus<small>504 km across. Ice outside, an ocean inside</small></p><p id="cine-t" role="status"></p><button id="fly-skip" hidden>Skip to the landing</button></div>
+    <div id="land" hidden><div class="dial" aria-hidden="true"><i id="l-m"></i><b id="l-d"></b></div><div class="thr" aria-hidden="true"><b id="l-t"></b></div><dl><dt>Height</dt><dd id="l-h"></dd><dt>Falling</dt><dd id="l-v"></dd><dt>Sideways</dt><dd id="l-s"></dd><dt>Fuel</dt><dd id="l-f"></dd></dl><p id="l-a"></p></div>
     <div id="ring" hidden></div>
     <div id="film"><i></i><i></i><p id="film-t">ISV at Saturn</p><button id="film-x">Stop the film</button></div>
     <div id="marks"></div>
@@ -71,7 +73,8 @@
     <h3>Look around</h3><dl><dt>Drag</dt><dd>Turn the view</dd><dt>Scroll</dt><dd>Closer, further</dd><dt>Click</dt><dd>Read about a part and work it</dd></dl>
     <h3>Spacewalk</h3><dl><dt>W A S D</dt><dd>Fly with the jetpack</dd><dt>Space, C</dt><dd>Up, down</dd><dt>Mouse</dt><dd>Turn (click first)</dd><dt>Q, R</dt><dd>Roll</dd><dt>Shift</dt><dd>Boost</dd><dt>X</dt><dd>Stop</dd><dt>E</dt><dd>Hold on to the ship, let go</dd><dt>F</dt><dd>Work the part you look at</dd><dt>V</dt><dd>Inside or outside the helmet</dd><dt>B</dt><dd>Back to the airlock</dd><dt>J</dt><dd>Jobs</dd><dt>G</dt><dd>Wave to your crew</dd></dl>
     <h3>Inside</h3><dl><dt>W A S D</dt><dd>Float, or walk in the ring</dd><dt>Space</dt><dd>Up, or jump</dd><dt>Shift</dt><dd>Faster</dd><dt>E</dt><dd>Lift, seats, controls, airlock</dd></dl>
-    <h3>Enceladus</h3><dl><dt>W A S D</dt><dd>Hop across the ice</dd><dt>Space, C</dt><dd>Jump and lift, come down</dd><dt>Shift</dt><dd>Boost</dd><dt>V</dt><dd>Inside or outside the helmet</dd></dl>
+    <h3>Landing on Enceladus</h3><dl><dt>Space</dt><dd>Burn the engine</dd><dt>W A S D</dt><dd>Steer</dd><dt>C</dt><dd>Lower gently</dd><dt>Mouse</dt><dd>Look around the lander</dd><dt>R</dt><dd>Give it to the autopilot</dd><dt>Enter</dt><dd>Skip the flight</dd></dl>
+    <h3>On Enceladus</h3><dl><dt>W A S D</dt><dd>Hop across the ice</dd><dt>Space, C</dt><dd>Jump and lift, come down</dd><dt>Shift</dt><dd>Boost</dd><dt>V</dt><dd>Inside or outside the helmet</dd></dl>
     <h3>Shuttle</h3><dl><dt>V</dt><dd>Into the cockpit and back</dd><dt>W, S</dt><dd>Faster, slower</dd><dt>A, D, mouse</dt><dd>Steer</dd><dt>Q, R</dt><dd>Roll</dd><dt>Shift</dt><dd>Boost</dd></dl>
     <h3>Always</h3><dl><dt>1 to 5</dt><dd>Look, spacewalk, shuttle, inside, Enceladus</dd><dt>H</dt><dd>Hide the buttons</dd><dt>P</dt><dd>Photo tools, then P again to take it</dd><dt>Esc</dt><dd>Close, stop the film, leave full screen</dd><dt>M</dt><dd>All sound on, off</dd><dt class="music">N</dt><dd class="music">Music on, off</dd></dl>
     <button class="go">Close</button></form></dialog>

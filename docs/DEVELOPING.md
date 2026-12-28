@@ -21,6 +21,7 @@ Cloudflare Web Analytics, no cookies: https://dash.cloudflare.com, then Web Anal
 1. `scripts/1_make_textures.py`, `scripts/2_make_saturn.py` (python3 with numpy, scipy, Pillow): the surface pictures, Saturn's clouds, the rings.
 2. `scripts/3_build_scene.py` in Blender makes the .blend; `scripts/4_render.py` renders one camera.
 3. For the website: `scripts/web_export.py` in Blender (splits the ship into parts, bakes shade), `scripts/web_smooth.py` (takes the grain out of the bake), `scripts/web_textures.py`, then `npm run pack` in `Web`.
+4. The lander: `scripts/lander.py` in Blender, then `node pack.mjs lander` in `Web`. Enceladus from space: `python3 scripts/globe.py`.
 
 ## Music
 `Web/public/music/theme.mp3` is one 59.83 s phrase (10:56.9 to 11:56.7) of an extended recording of the Interstellar main theme, evened out and joined to itself by `Music/make_loop.py <song> <out.mp3>`. It is a commercial recording supplied by the site owner, who confirmed permission to publish it on the website on 28 December 2026. It is not part of this repository. `npm run build:public` makes a version without it, which plays its own quiet tone instead.
@@ -63,7 +64,14 @@ Look at moving pictures, not only at still ones: a still picture settles after a
 A good test: step and draw a moving scene, keep that picture, then draw the same moment 30 times without time passing, and compare. They should differ only at fine edges.
 
 ## Enceladus
-`scripts/enceladus.py` makes the ground (heights, and sunlight and shade worked out beforehand, because the Sun stands low) into `Web/public/moon`. `Web/src/moon.js` draws it as nested sheets that follow the viewer, plus blocks, geysers, footprints, the lander and the walking. True to life: gravity 0.113 m/s2, a horizon less than a kilometre away, Saturn 29 degrees wide. Not true to life: the geysers and Saturn are never this close together, and the crack is small enough to jump.
+`scripts/enceladus.py` makes the ground (heights, and sunlight and shade worked out beforehand, because the Sun stands low) into `Web/public/moon`. `Web/src/moon.js` draws it as nested sheets that follow the viewer, plus blocks, geysers, footprints, the beacons and the walking. True to life: gravity 0.113 m/s2, a horizon less than a kilometre away, Saturn 29 degrees wide. Not true to life: the geysers and Saturn are never this close together, and the crack is small enough to jump.
+
+### The flight
+- `flight.js` is the director: six filmed shots, the landing, the way back into the clamps. Each shot has `init` and `tick`, `cut(i)` starts one. `moon.to()` changes between `orbit` (beside the ship), `space` and `moon`.
+- `lander.js` is the physics: thrust along the axis, thrusters that turn it and brake the turn in time, four legs as springs with brakes, rubbing on the ice, in steps of 5 ms. `guide()` is the autopilot. On contact the engine stops and the thrusters press the lander down, or it would hop about for half a minute.
+- `globe.js` draws all of Enceladus and its geysers with the sky, shrunk towards the eye. The ground near the landing place fades into it between 140 and 340 metres up.
+- In space the lander stays near 0 and the moon is moved, because positions a thousand kilometres away are too coarse for the graphics chip.
+- A single value that is not a number used to spread through the picture kept from before and turn the ice white. `bad()` in `post.js` keeps such values out.
 
 ## Where things are (`Web/src`)
 - `parts.js`: name, text and facts of every part, where it goes when pulled off, what a visitor can do with it

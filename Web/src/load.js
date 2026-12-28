@@ -22,8 +22,8 @@ function chunks(I, P, scale) {
   const n = I.length / 3; if (n <= 7000) return [I]; go(Array.from({ length: n }, (_, i) => i)); return out.map((t) => { const x = new Uint32Array(t.length * 3); t.forEach((q, i) => { x[i * 3] = I[q * 3]; x[i * 3 + 1] = I[q * 3 + 1]; x[i * 3 + 2] = I[q * 3 + 2]; }); return x; });
 }
 /** ship.bin -> { part: { info, geos: [{ mat, geo }] } } */
-export async function model() {
-  const [J, B] = await Promise.all([json('ship/ship.json'), bin('ship/ship.bin'), MeshoptDecoder.ready]), out = {}; const S = 32;
+export async function model(what = 'ship/ship') {
+  const [J, B] = await Promise.all([json(what + '.json'), bin(what + '.bin'), MeshoptDecoder.ready]), out = {}; const S = 32;
   for (const p of J.parts) {
     const geos = p.groups.map((g) => {
       const V = new Uint8Array(g.verts * S), I = new Uint32Array(g.tris * 3); MeshoptDecoder.decodeVertexBuffer(V, g.verts, S, B.subarray(g.v[0], g.v[0] + g.v[1])); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(I.buffer), I.length, 4, B.subarray(g.i[0], g.i[0] + g.i[1]));
@@ -31,6 +31,6 @@ export async function model() {
       const G = new THREE.BufferGeometry(), i16 = new THREE.InterleavedBuffer(new Int16Array(V.buffer), S / 2), f32 = new THREE.InterleavedBuffer(new Float32Array(V.buffer), S / 4), u8 = new THREE.InterleavedBuffer(V, S);
       G.setAttribute('position', new THREE.InterleavedBufferAttribute(i16, 3, 0, true)); G.setAttribute('normal', new THREE.InterleavedBufferAttribute(i16, 3, 4, true)); G.setAttribute('uv', new THREE.InterleavedBufferAttribute(f32, 2, 4, false)); G.setAttribute('color', new THREE.InterleavedBufferAttribute(u8, 4, 24, true)); G.setAttribute('lit', new THREE.InterleavedBufferAttribute(u8, 4, 28, true));
       return chunks(I, new Int16Array(V.buffer), p.scale).map((ix) => { const c = new THREE.BufferGeometry(); for (const k in G.attributes) c.setAttribute(k, G.attributes[k]); c.setIndex(new THREE.BufferAttribute(g.verts < 65536 ? new Uint16Array(ix) : ix, 1)); const b = new THREE.Box3(), v = new THREE.Vector3(); for (let i = 0; i < ix.length; i++) b.expandByPoint(v.fromBufferAttribute(G.attributes.position, ix[i])); c.boundingBox = b; c.boundingSphere = b.getBoundingSphere(new THREE.Sphere()); return { mat: g.mat, geo: c }; });
-    }).flat(); out[p.name] = { info: p, geos };
+    }).flat(); out[p.name] = { info: p, geos }; if (J.strut) out.strut = J.strut;
   } return out;
 }

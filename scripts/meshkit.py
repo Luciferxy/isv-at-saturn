@@ -190,7 +190,7 @@ class MB:
     def build(self, name, coll, mats, angle=32, loc=(0, 0, 0), only=None):
         V = np.concatenate(self.V); L = np.concatenate(self.L); S = np.concatenate(self.S); U = np.concatenate(self.U); M = np.concatenate(self.M)
         if only is not None:  # keep just the faces with this tag
-            f = np.array([t == only for t in self.T]); q = np.repeat(f, S); L = L[q]; U = U[q]; S = S[f]; M = M[f]; k, L = np.unique(L, return_inverse=True); V = V[k]
+            f = np.array([t is None if only is False else t == only for t in self.T]); q = np.repeat(f, S); L = L[q]; U = U[q]; S = S[f]; M = M[f]; k, L = np.unique(L, return_inverse=True); V = V[k]
         me = bpy.data.meshes.new(name); me.vertices.add(len(V)); me.vertices.foreach_set('co', V.astype(np.float32).ravel())
         me.loops.add(len(L)); me.loops.foreach_set('vertex_index', L.astype(np.int32)); me.polygons.add(len(S))
         me.polygons.foreach_set('loop_start', np.r_[0, np.cumsum(S)[:-1]].astype(np.int32))
