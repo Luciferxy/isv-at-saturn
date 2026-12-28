@@ -39,6 +39,32 @@ Up to 8 people save the ship together, or one alone: torn wings, fires, coolant,
 ## What is solid
 `npm run pack` also runs `solid.mjs`, which makes `public/ship/solid.bin`: the ship's real surfaces with fewer faces, at most 12 cm off. `src/hull.js` follows every movement against them as each part sees it, so turning rings sweep you along. After changing the model, run `npm run pack` again.
 
+## Inside the ship
+Nineteen rooms, modelled in metres. `scripts/kit.py` holds the building kit (ribs, stuffed padding, plates, pressure doors, flight seats, displays, labels), `scripts/inside.py` puts the rooms together from it. Weightless: airlock, tunnel piece, window tunnel, junction, lift hub, lift, flight deck, docking pod, cargo hold, engine hall, and the shuttle's cockpit. In the rings: eight kinds of deck (15 degrees each, 24 round each ring), all made by `shell()`: twelve bays of 2.66 m, and for each bay a function that says what is in the wall (`bunks`, `console`, `door`, `rack`, `window` ...).
+
+Small flat hardware and labels are pictures: `scripts/details.py` models and photographs switches, keys, vents and screws, `scripts/details_pack.py` adds labels and makes the floor, padding and paint surfaces, `scripts/atlas.py` says where each one sits. In a room, `m.q(M, width, height, 'sw1')` puts one on a surface. They take their light from the place below them. Seats, beds and controls are set with `spot()` and travel with the room to the page.
+
+`scripts/5_inside.py` has three modes, each followed by room names or nothing for all rooms:
+- `check` looks for mistakes in seconds: surfaces in the same place (they flicker) and surfaces seen from behind (they look black or like a hole). Run it after every change.
+- `look` renders quick pictures.
+- `bake` calculates the light, about a minute a room, and takes a small round picture from the middle of the room, which its shiny surfaces reflect. One room at a time: several at once run out of graphics memory.
+
+Then `npm run pack:inside` in `Web` evens out the light (`scripts/inside_light.py`) and packs the shapes (`inside.mjs`) into `Web/public/inside`. They are fetched the first time somebody goes in or sits down in the cockpit.
+- `Web/src/inside.js`: placing the rooms (`RINGS`, `VIEWS`, `CARGO` and the list `L1` say what stands where), floating, walking, the lifts, seats, the controls. In a ring, weight is really `w * w * r`: stop the rings and you float; a jump drifts because the floor turns on without you. The rings turn opposite ways, so it drifts the other way in the other ring.
+- The rooms stand in their true places, so the windows show the real ship. The hull around you is hidden: the tunnel's hull while you float, the ring while you walk in it. The truss is full of tanks and cables where the tunnel runs, so `ship.hollow()` leaves its middle out.
+
+## Things that only go wrong in motion
+Look at moving pictures, not only at still ones: a still picture settles after a few frames and hides these mistakes.
+- Whatever moves needs new shadows in every frame (`draw()` in `main.js`): the rim of a ring moves half a metre a frame, the shuttle several metres. Only the picture of what is far away may wait.
+- Soft light comes from the picture before. `materials.js` therefore looks up where each place was then: rings turn, and shuttles, astronaut and lander are listed in `post.moving()`. A new moving thing has to be listed there too.
+- Nothing may be switched off to save time while it can be seen. Things change only where a wall hides it.
+- The camera swings round the ship (`plan()`), or fades over when there is no free way.
+
+A good test: step and draw a moving scene, keep that picture, then draw the same moment 30 times without time passing, and compare. They should differ only at fine edges.
+
+## Enceladus
+`scripts/enceladus.py` makes the ground (heights, and sunlight and shade worked out beforehand, because the Sun stands low) into `Web/public/moon`. `Web/src/moon.js` draws it as nested sheets that follow the viewer, plus blocks, geysers, footprints, the lander and the walking. True to life: gravity 0.113 m/s2, a horizon less than a kilometre away, Saturn 29 degrees wide. Not true to life: the geysers and Saturn are never this close together, and the crack is small enough to jump.
+
 ## Where things are (`Web/src`)
 - `parts.js`: name, text and facts of every part, where it goes when pulled off, what a visitor can do with it
 - `ship.js`: puts the ship together, moves it; `solid()` holds the simple shapes used for bumping and holding on

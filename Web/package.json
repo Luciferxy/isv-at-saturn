@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --port 5200 --strictPort",
     "pack": "node pack.mjs && node solid.mjs",
+    "pack:inside": "python3 ../scripts/inside_light.py && node inside.mjs",
     "build": "vite build",
     "preview": "vite preview --port 5201 --strictPort",
     "build:public": "NO_MUSIC=1 vite build && rm -rf dist/music"

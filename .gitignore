@@ -17,3 +17,4 @@ renders/
 # holds a commercial recording: not part of this repository
 Web/public/music/*.mp3
 Reel/*.mp4
+__pycache__/

@@ -30,7 +30,7 @@
     <nav id="corner" aria-label="Page"><button id="b-sound" aria-pressed="true">Sound on</button><button class="b-full" hidden>Full screen</button><button id="b-photo">Photo</button><button id="b-help">Keys</button></nav>
     <div id="dock">
       <div id="side"><button id="b-parts" aria-expanded="false" aria-controls="parts">Parts</button><button id="b-panel" aria-expanded="false" aria-controls="panel">Controls</button><button id="b-film">Film</button><button id="b-jobs" aria-expanded="false" aria-controls="jobs">Jobs</button><button id="b-crew">Mission</button></div>
-      <div id="modes" role="group" aria-label="What to do"><button data-mode="look" aria-pressed="true">Look around</button><button data-mode="walk" aria-pressed="false">Spacewalk</button><button data-mode="fly" aria-pressed="false">Fly the shuttle</button></div>
+      <div id="modes" role="group" aria-label="What to do"><button data-mode="look" aria-pressed="true">Look around</button><button data-mode="walk" aria-pressed="false">Spacewalk</button><button data-mode="in" aria-pressed="false">Go inside</button><button data-mode="fly" aria-pressed="false">Fly the shuttle</button><button data-mode="moon" aria-pressed="false">Land on Enceladus</button></div>
     </div>
     <section id="parts" class="sheet" hidden aria-label="Parts of the ship"><h2>Parts</h2><div id="parts-l"></div></section>
     <section id="jobs" class="sheet" hidden aria-label="Jobs outside"><h2>Jobs outside</h2><div id="jobs-l"></div></section>
@@ -42,7 +42,7 @@
       <label><span id="t-sun">Direction of the Sun</span><output id="o-sun"></output><input type="range" id="i-sun" min="0" max="360" step="1"></label>
       <label id="l-apart">Take the ship apart<output id="o-apart"></output><input type="range" id="i-apart" min="0" max="1" step=".01"></label>
       <label class="music">Music<output id="o-music"></output><input type="range" id="i-music" min="0" max="1" step=".01"></label>
-      <div class="seg" role="group" aria-label="Place"><button data-place="orbit" aria-pressed="true">High orbit</button><button data-place="rings" aria-pressed="false">Ring ice</button><button data-place="hole" aria-pressed="false">Black hole</button></div>
+      <div class="seg" role="group" aria-label="Place"><button data-place="orbit" aria-pressed="true">High orbit</button><button data-place="rings" aria-pressed="false">Ring ice</button><button data-place="hole" aria-pressed="false">Black hole</button><button data-place="moon" aria-pressed="false">Enceladus</button></div>
       <div class="row"><button id="b-lights" aria-pressed="true">Cabin lights on</button><button id="b-reset">Reset the ship</button></div>
       <button class="b-full plain" hidden>Full screen</button>
       <button id="b-gfx" class="plain"></button>
@@ -65,13 +65,15 @@
     <div id="aim" hidden><i></i><span id="aim-t"></span></div>
     <div id="hint" role="status" hidden></div>
     <div id="slow" class="sheet" role="alertdialog" aria-labelledby="slow-t" hidden><p id="slow-t">This looks slow on your computer. Lighter graphics will make it smoother.</p><div class="row"><button id="slow-yes" class="go">Use lighter graphics</button><button id="slow-no">Keep full graphics</button></div></div>
-    <div id="touch" hidden><div id="stick"><i></i></div><div id="pads"><button data-k="up">Up</button><button data-k="down">Down</button><button data-k="work" id="p-work" hidden>Work</button><button data-k="hold">Hold</button><button data-k="fast">Boost</button></div></div>
+    <div id="touch" hidden><div id="stick"><i></i></div><div id="pads"><button data-k="up">Up</button><button data-k="down">Down</button><button data-k="work" id="p-work" hidden>Work</button><button data-k="hold">Hold</button><button data-k="fast">Boost</button><button id="p-seat" hidden>Cockpit</button></div></div>
   </main>
   <dialog id="help"><form method="dialog"><h2>Keys</h2>
     <h3>Look around</h3><dl><dt>Drag</dt><dd>Turn the view</dd><dt>Scroll</dt><dd>Closer, further</dd><dt>Click</dt><dd>Read about a part and work it</dd></dl>
     <h3>Spacewalk</h3><dl><dt>W A S D</dt><dd>Fly with the jetpack</dd><dt>Space, C</dt><dd>Up, down</dd><dt>Mouse</dt><dd>Turn (click first)</dd><dt>Q, R</dt><dd>Roll</dd><dt>Shift</dt><dd>Boost</dd><dt>X</dt><dd>Stop</dd><dt>E</dt><dd>Hold on to the ship, let go</dd><dt>F</dt><dd>Work the part you look at</dd><dt>V</dt><dd>Inside or outside the helmet</dd><dt>B</dt><dd>Back to the airlock</dd><dt>J</dt><dd>Jobs</dd><dt>G</dt><dd>Wave to your crew</dd></dl>
-    <h3>Shuttle</h3><dl><dt>W, S</dt><dd>Faster, slower</dd><dt>A, D, mouse</dt><dd>Steer</dd><dt>Q, R</dt><dd>Roll</dd><dt>Shift</dt><dd>Boost</dd></dl>
-    <h3>Always</h3><dl><dt>1 2 3</dt><dd>Look, spacewalk, shuttle</dd><dt>H</dt><dd>Hide the buttons</dd><dt>P</dt><dd>Photo tools, then P again to take it</dd><dt>Esc</dt><dd>Close, stop the film, leave full screen</dd><dt>M</dt><dd>All sound on, off</dd><dt class="music">N</dt><dd class="music">Music on, off</dd></dl>
+    <h3>Inside</h3><dl><dt>W A S D</dt><dd>Float, or walk in the ring</dd><dt>Space</dt><dd>Up, or jump</dd><dt>Shift</dt><dd>Faster</dd><dt>E</dt><dd>Lift, seats, controls, airlock</dd></dl>
+    <h3>Enceladus</h3><dl><dt>W A S D</dt><dd>Hop across the ice</dd><dt>Space, C</dt><dd>Jump and lift, come down</dd><dt>Shift</dt><dd>Boost</dd><dt>V</dt><dd>Inside or outside the helmet</dd></dl>
+    <h3>Shuttle</h3><dl><dt>V</dt><dd>Into the cockpit and back</dd><dt>W, S</dt><dd>Faster, slower</dd><dt>A, D, mouse</dt><dd>Steer</dd><dt>Q, R</dt><dd>Roll</dd><dt>Shift</dt><dd>Boost</dd></dl>
+    <h3>Always</h3><dl><dt>1 to 5</dt><dd>Look, spacewalk, shuttle, inside, Enceladus</dd><dt>H</dt><dd>Hide the buttons</dd><dt>P</dt><dd>Photo tools, then P again to take it</dd><dt>Esc</dt><dd>Close, stop the film, leave full screen</dd><dt>M</dt><dd>All sound on, off</dd><dt class="music">N</dt><dd class="music">Music on, off</dd></dl>
     <button class="go">Close</button></form></dialog>
   <script type="module" src="/src/main.js"></script>
 </body>

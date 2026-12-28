@@ -2,7 +2,7 @@
 
 # ISV at Saturn
 
-**A 1,200 metre spaceship you can walk outside of, and a co-op game to save it before the reactor blows.<br>In your browser. Nothing to install, no sign-up.**
+**A 1,200 metre spaceship you can walk through from end to end, inside and out, and a co-op game to save it before the reactor blows.<br>In your browser. Nothing to install, no sign-up.**
 
 ### ▶ [Play it: saturn.at-christmas.workers.dev](https://saturn.at-christmas.workers.dev/)
 
@@ -34,8 +34,22 @@ Meteors have hit the ship and the reactor is overheating. You have **8 minutes**
 | ![The ship in front of a black hole](docs/black-hole.jpg) | ![The ship taken apart in front of Saturn](docs/apart.jpg) |
 | **Visit a black hole** whose light really bends | **Take the ship apart**, piece by piece |
 
+## Go inside
+
+Through the airlock, helmet off, and float. Nineteen kinds of room, all in their true places, so every window shows the real ship and Saturn sweeping past. In the rings only the spin holds you down: stop them and you float.
+
+| | |
+|---|---|
+| ![The ring corridor with sleeping berths, consoles and pressure doors](docs/corridor.jpg) | ![The flight deck with sunlight on the floor](docs/flight-deck.jpg) |
+| **Crew quarters** in a ring, where the floor curves up ahead | **The flight deck.** The controls work |
+| ![Saturn in the windows of the lounge](docs/lounge.jpg) | ![An astronaut and the lander on Enceladus, with geysers and Saturn](docs/enceladus.jpg) |
+| **The lounge**, with Saturn going by | **Enceladus**, one lander flight away |
+
 ## What else you can do
 
+- **Go inside, from end to end:** float from the glass docking pods and the bridge, past window tunnels and cargo holds, to the engine hall 750 metres away. Take a lift into either spinning ring and walk through crew quarters, lounge, garden, mess, laboratory, gym and medical bay. Sit in the pilot's seat, or lie down in a berth
+- **Fly from the pilot's seat:** press V in the shuttle
+- **Land on Enceladus:** take a lander down to the ice, hop for half a minute at a time, and let a geyser throw you 180 metres up
 - **Look around:** turn the ship, click any of 23 parts to read about them and work them
 - **Fly the shuttle** between asteroids, or land on one in your suit
 - **Three places:** high orbit over Saturn, the ice of its rings, and the black hole
@@ -51,8 +65,10 @@ Meteors have hit the ship and the reactor is overheating. You have **8 minutes**
 | **Spacewalk** | W A S D fly, Space and C up and down, mouse turns, Q and R roll, Shift boosts, X stops |
 | **Work** | E holds on or takes something, hold F to repair |
 | **Crew** | G waves |
-| **Shuttle** | W and S set the speed, mouse steers, Shift boosts |
-| **Always** | 1 2 3 switch between looking, walking and flying, P photo, M sound, Esc close |
+| **Inside** | W A S D float or walk, Space jumps, E uses lifts, seats, controls and the airlock |
+| **Enceladus** | W A S D hop, Space jumps and lifts, C comes down |
+| **Shuttle** | W and S set the speed, mouse steers, Shift boosts, V goes into the cockpit |
+| **Always** | 1 to 5 switch between looking, spacewalk, shuttle, inside and Enceladus, P photo, M sound, Esc close |
 
 On a phone, use the thumb stick and the buttons on the screen.
 </details>

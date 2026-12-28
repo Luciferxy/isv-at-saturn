@@ -6,8 +6,8 @@ export async function loadHull(ship, belt) {
   for (const p of L) { const v = new Uint8Array(p.verts * 8), I = new Uint32Array(p.tris * 3); MeshoptDecoder.decodeVertexBuffer(v, p.verts, 8, B.subarray(p.v[0], p.v[0] + p.v[1])); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(I.buffer), I.length, 4, B.subarray(p.i[0], p.i[0] + p.i[1])); const s = new Int16Array(v.buffer), f = new Float32Array(p.verts * 3); for (let i = 0; i < p.verts; i++) { f[i * 3] = Math.max(s[i * 4] / 32767, -1); f[i * 3 + 1] = Math.max(s[i * 4 + 1] / 32767, -1); f[i * 3 + 2] = Math.max(s[i * 4 + 2] / 32767, -1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(f, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); G[p.name] = shape(g); await 0; }
   return new Hull(ship, belt, G);
 }
-const shape = (g) => { g.computeBoundingSphere(); return { bvh: new MeshBVH(g, { maxLeafSize: 8, indirect: false }), s: g.boundingSphere }; };
-class Hull {
+export const shape = (g) => { g.computeBoundingSphere(); return { bvh: new MeshBVH(g, { maxLeafSize: 8, indirect: false }), s: g.boundingSphere }; };
+export class Hull {
   constructor(ship, belt, G) {
     this.ship = ship; this.belt = belt; this.L = []; this.last = new Map(); for (const k in ship.parts) { const P = ship.parts[k], n = k.startsWith('wing') ? 'wing' : k.startsWith('engine') ? 'engine' : k; if (G[n]) this.L.push({ part: k, o: P.body, node: P.node, ...G[n] }); } this.shuttle = G.shuttle; this.rocks = new Map();
   }
@@ -16,7 +16,7 @@ class Hull {
   rock(o) { const g = o.geo; let s = this.rocks.get(g); if (!s) { const f = new THREE.BufferGeometry(); f.setAttribute('position', g.attributes.position.clone()); f.setIndex(g.index.clone()); this.rocks.set(g, s = shape(f)); } return s; }
   /** every solid whose surroundings reach p: f(solid, matrix, scale) */
   each(p, reach, skip, f) {
-    for (const q of this.L) { if (q.part === skip || q.on && (!q.on.visible || skip === 'life')) continue; const m = q.o.matrixWorld, s = q.k = m.getMaxScaleOnAxis(); if (a.copy(q.s.center).applyMatrix4(m).distanceTo(p) > q.s.radius * s + reach) continue; f(q); }
+    for (const q of this.L) { if (q.off || q.part === skip || q.on && (!q.on.visible || skip === 'life')) continue; const m = q.o.matrixWorld, s = q.k = m.getMaxScaleOnAxis(); if (a.copy(q.s.center).applyMatrix4(m).distanceTo(p) > q.s.radius * s + reach) continue; f(q); }
     const B = this.belt; if (B.group.visible) { const l = B.grid.get(Math.floor(p.x / B.cell) + ',' + Math.floor(p.y / B.cell) + ',' + Math.floor(p.z / B.cell)); if (l) for (const o of l) if (o.big && o.p.distanceTo(p) < o.r * 1.02 + reach) { const s = this.rock(o); f(o.q ??= { part: 'asteroid', rock: o, o: o.m, node: o.m, k: o.r * 2, ...s }); } }
   }
   /** nearest surface: { d, n, part, rock }. Beyond `reach` only a lower bound */
